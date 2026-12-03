@@ -6,7 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use NotificationChannels\Telegram\TelegramMessage;
+// use NotificationChannels\Telegram\TelegramMessage;
 
 class SendNewUserNotification extends Notification
 {
@@ -33,7 +33,8 @@ class SendNewUserNotification extends Notification
     public function via($notifiable)
     {
         // return ['mail'];
-        return ['telegram'];
+        // Telegram delivery is temporarily disabled.
+        return [];
     }
 
     /**
@@ -50,6 +51,7 @@ class SendNewUserNotification extends Notification
                     ->line('Thank you for using our application!');
     }
 
+    /*
     public function toTelegram($notifiable)
     {
         $content = 'User Terbaru'.PHP_EOL;
@@ -61,6 +63,7 @@ class SendNewUserNotification extends Notification
         ->to(config('services.telegram-bot-api.group_id') ?: env('TELEGRAM_BOT_GROUPID'))
             ->content($content);
     }
+    */
 
     /**
      * Get the array representation of the notification.
